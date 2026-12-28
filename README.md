@@ -16,7 +16,7 @@ Most "AI components" are ordinary components with a sparkle icon. You still writ
 
 You state **what** the button should do. The element handles the model call, streaming, preview, accept / regenerate / discard, undo, caching, cancellation, fallback and accessibility.
 
-> Status: **pre-alpha, design phase.** APIs will change. Planned npm packages: `@ai-native-elements/*`.
+> Status: **pre-alpha.** v0.1 (`AIButton`) is implemented; APIs may still change. Planned npm packages: `@ai-native-elements/*`.
 
 ---
 
@@ -77,7 +77,7 @@ interface AIAdapter {
 }
 ```
 
-Built-in adapters (drafted):
+Built-in adapters:
 
 | Adapter | Use for |
 |---|---|
@@ -118,11 +118,11 @@ Legend: ✅ done · 🚧 in progress · 📐 designed · 💭 idea
 
 | | Item | What it is |
 |---|---|---|
-| 🚧 | `AIProvider` | Supplies the adapter, defaults and cache to every element below it |
-| 🚧 | Adapters | endpoint, mock, OpenAI-compatible, Anthropic |
-| 📐 | `useAIAction` | Headless hook: the lifecycle, streaming, abort, cache, prefetch, apply / undo |
-| 📐 | **`AIButton`** | Intent button: streams a proposal, preview with accept / regenerate / discard, undo, prefetch on hover, stop, fallback |
-| 📐 | Docs site | Concepts, adapters, component pages with live demos and API tables |
+| ✅ | `AIProvider` | Supplies the adapter, defaults and cache to every element below it |
+| ✅ | Adapters | endpoint, mock, OpenAI-compatible, Anthropic |
+| ✅ | `useAIAction` | Headless hook: the lifecycle, streaming, abort, cache, prefetch, apply / undo |
+| ✅ | **`AIButton`** | Intent button: streams a proposal, preview with accept / regenerate / discard, undo, prefetch on hover, stop, fallback |
+| ✅ | Docs site | Concepts, adapters, component pages with live demos and API tables |
 
 ### v0.2: Text
 
@@ -196,7 +196,7 @@ Each new component is designed against this checklist before any code is written
 
 ```bash
 pnpm install
-pnpm dev        # docs site with live demos
+pnpm dev        # docs site with live demos → http://localhost:5173
 pnpm test       # library tests
 pnpm build      # build library + docs
 ```

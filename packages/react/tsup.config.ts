@@ -8,5 +8,5 @@ export default defineConfig({
   clean: true,
   treeshake: true,
   external: ["react", "react-dom", "react/jsx-runtime"],
-  banner: { js: '"use client";' },
+  // "use client" is added in scripts/postbuild.mjs — bundlers strip module-level directives.
 });

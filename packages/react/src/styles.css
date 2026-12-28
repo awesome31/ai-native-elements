@@ -1,0 +1,306 @@
+/*
+ * ai-native-elements — default theme
+ * Override any --ane-* custom property on :root or on a parent element.
+ * Every element exposes [data-state="idle|thinking|streaming|review|applied|error"].
+ */
+
+:root {
+  --ane-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ane-accent: #6d4aff;
+  --ane-accent-2: #d14cff;
+  --ane-accent-fg: #ffffff;
+  --ane-gradient: linear-gradient(135deg, var(--ane-accent), var(--ane-accent-2));
+  --ane-fg: #16151a;
+  --ane-muted: #6b6878;
+  --ane-bg: #ffffff;
+  --ane-surface: #f6f5f9;
+  --ane-border: #e4e2ec;
+  --ane-danger: #d92d3a;
+  --ane-radius: 10px;
+  --ane-panel-radius: 14px;
+  --ane-panel-width: 26rem;
+  --ane-shadow: 0 12px 32px -8px rgb(20 10 60 / 0.18), 0 2px 6px rgb(20 10 60 / 0.06);
+  --ane-focus: 0 0 0 3px color-mix(in srgb, var(--ane-accent) 35%, transparent);
+  --ane-duration: 180ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.ane-light) {
+    --ane-fg: #f1effa;
+    --ane-muted: #a19db3;
+    --ane-bg: #17161c;
+    --ane-surface: #221f2a;
+    --ane-border: #34303f;
+    --ane-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+  }
+}
+
+:root.ane-dark {
+  --ane-fg: #f1effa;
+  --ane-muted: #a19db3;
+  --ane-bg: #17161c;
+  --ane-surface: #221f2a;
+  --ane-border: #34303f;
+  --ane-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- AIButton wrapper ---------- */
+
+.ane-ai-button {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--ane-font);
+  color: var(--ane-fg);
+}
+
+.ane-ai-button[data-panel="inline"] {
+  display: flex;
+}
+
+.ane-ai-button__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Button ---------- */
+
+.ane-btn {
+  --_h: 38px;
+  --_px: 14px;
+  --_fs: 14px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--_h);
+  padding: 0 var(--_px);
+  border: 1px solid transparent;
+  border-radius: var(--ane-radius);
+  font: 600 var(--_fs) / 1 var(--ane-font);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    background-color var(--ane-duration),
+    border-color var(--ane-duration),
+    color var(--ane-duration),
+    box-shadow var(--ane-duration),
+    transform 80ms;
+}
+
+.ane-btn[data-size="sm"] { --_h: 30px; --_px: 10px; --_fs: 13px; }
+.ane-btn[data-size="lg"] { --_h: 46px; --_px: 18px; --_fs: 15px; }
+
+.ane-btn:focus-visible { outline: none; box-shadow: var(--ane-focus); }
+.ane-btn:active:not(:disabled) { transform: translateY(1px); }
+.ane-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ane-btn[data-variant="solid"] {
+  background: var(--ane-gradient);
+  color: var(--ane-accent-fg);
+  box-shadow: 0 1px 2px rgb(40 10 120 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.ane-btn[data-variant="solid"]:hover:not(:disabled) { filter: brightness(1.06) saturate(1.05); }
+
+.ane-btn[data-variant="soft"] {
+  background: color-mix(in srgb, var(--ane-accent) 12%, transparent);
+  color: color-mix(in srgb, var(--ane-accent) 85%, var(--ane-fg));
+}
+.ane-btn[data-variant="soft"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ane-accent) 18%, transparent);
+}
+
+.ane-btn[data-variant="outline"] {
+  background: var(--ane-bg);
+  color: var(--ane-fg);
+  border-color: var(--ane-border);
+}
+.ane-btn[data-variant="outline"]:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ane-accent) 50%, var(--ane-border));
+}
+
+.ane-btn[data-variant="ghost"] {
+  background: transparent;
+  color: var(--ane-fg);
+}
+.ane-btn[data-variant="ghost"]:hover:not(:disabled) { background: var(--ane-surface); }
+
+.ane-btn__icon { display: inline-flex; font-size: 1.1em; }
+.ane-btn__stop { display: inline-flex; font-size: 0.9em; opacity: 0.8; margin-left: 2px; }
+
+/* Busy: moving sheen across the button */
+.ane-btn[data-state="thinking"]::after,
+.ane-btn[data-state="streaming"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.28) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: ane-sheen 1.4s linear infinite;
+}
+.ane-btn[data-variant="outline"][data-state="thinking"]::after,
+.ane-btn[data-variant="outline"][data-state="streaming"]::after,
+.ane-btn[data-variant="ghost"][data-state="thinking"]::after,
+.ane-btn[data-variant="ghost"][data-state="streaming"]::after,
+.ane-btn[data-variant="soft"][data-state="thinking"]::after,
+.ane-btn[data-variant="soft"][data-state="streaming"]::after {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--ane-accent) 16%, transparent) 50%,
+    transparent 80%
+  );
+}
+
+.ane-btn[data-state="applied"][data-variant="solid"] {
+  background: #17a46b;
+}
+
+.ane-spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ane-spin 0.7s linear infinite;
+}
+
+/* ---------- Panel ---------- */
+
+.ane-panel {
+  z-index: 50;
+  width: min(var(--ane-panel-width), calc(100vw - 32px));
+  background: var(--ane-bg);
+  color: var(--ane-fg);
+  border: 1px solid var(--ane-border);
+  border-radius: var(--ane-panel-radius);
+  box-shadow: var(--ane-shadow);
+  font: 400 14px / 1.55 var(--ane-font);
+  text-align: left;
+  animation: ane-pop var(--ane-duration) ease-out;
+  overflow: hidden;
+}
+
+.ane-ai-button[data-panel="popover"] > .ane-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+}
+
+.ane-ai-button[data-panel="inline"] > .ane-panel {
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+}
+
+.ane-panel::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--ane-gradient);
+}
+.ane-panel[data-state="thinking"]::before,
+.ane-panel[data-state="streaming"]::before {
+  background-size: 200% 100%;
+  background-image: linear-gradient(90deg, var(--ane-accent), var(--ane-accent-2), var(--ane-accent));
+  animation: ane-sheen 1.2s linear infinite;
+}
+
+.ane-panel--error::before { background: var(--ane-danger); }
+.ane-panel--error .ane-panel__text { display: flex; gap: 8px; align-items: flex-start; }
+.ane-panel--error .ane-panel__text svg { flex: none; margin-top: 3px; color: var(--ane-danger); }
+
+.ane-panel__header { padding: 12px 14px 0; }
+
+.ane-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ane-accent) 10%, transparent);
+  color: color-mix(in srgb, var(--ane-accent) 85%, var(--ane-fg));
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ane-panel__body {
+  padding: 10px 14px 12px;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.ane-panel__text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ane-panel__editor {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--ane-border);
+  border-radius: 8px;
+  background: var(--ane-surface);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.ane-panel__editor:focus { outline: none; box-shadow: var(--ane-focus); border-color: var(--ane-accent); }
+
+.ane-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--ane-border);
+  background: var(--ane-surface);
+}
+
+.ane-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--ane-gradient);
+  animation: ane-blink 1s steps(2) infinite;
+}
+
+.ane-skeleton { display: grid; gap: 8px; padding: 4px 0; }
+.ane-skeleton > span {
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--ane-surface) 25%, var(--ane-border) 50%, var(--ane-surface) 75%);
+  background-size: 200% 100%;
+  animation: ane-sheen 1.3s linear infinite;
+}
+.ane-skeleton > span:nth-child(2) { width: 85%; }
+.ane-skeleton > span:nth-child(3) { width: 55%; }
+
+/* ---------- Motion ---------- */
+
+@keyframes ane-spin { to { transform: rotate(360deg); } }
+@keyframes ane-sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes ane-blink { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ane-pop { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ane-btn::after,
+  .ane-panel,
+  .ane-panel::before,
+  .ane-caret,
+  .ane-skeleton > span,
+  .ane-spinner {
+    animation: none !important;
+  }
+}

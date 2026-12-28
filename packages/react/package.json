@@ -1,7 +1,32 @@
 {
   "name": "@ai-native-elements/react",
   "version": "0.1.0",
-  "description": "AI-native UI elements for React.",
+  "description": "AI-native UI elements for React — components that take an intent, stream a proposal, and keep the human in control.",
+  "license": "MIT",
+  "author": "Rohit Tyagi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awesome31/ai-native-elements.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/awesome31/ai-native-elements#readme",
+  "bugs": "https://github.com/awesome31/ai-native-elements/issues",
+  "keywords": [
+    "react",
+    "ai",
+    "llm",
+    "components",
+    "ui",
+    "generative-ui",
+    "streaming",
+    "button",
+    "openai",
+    "anthropic",
+    "claude"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -21,7 +46,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup && cp src/styles.css dist/styles.css",
+    "build": "tsup && node scripts/postbuild.mjs",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build",
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -41,7 +67,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
-    "typescript": "^7.1.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }
