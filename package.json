@@ -1,0 +1,12 @@
+{
+  "name": "ai-native-elements",
+  "private": true,
+  "description": "AI-native UI elements for React — components where a model is part of the behaviour, not bolted on.",
+  "packageManager": "pnpm@10.32.0",
+  "scripts": {
+    "dev": "pnpm --filter docs dev",
+    "build": "pnpm --filter @ai-native-elements/react build && pnpm --filter docs build",
+    "test": "pnpm --filter @ai-native-elements/react test",
+    "typecheck": "pnpm -r typecheck"
+  }
+}
